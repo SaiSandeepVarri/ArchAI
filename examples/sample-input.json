@@ -1,0 +1,8 @@
+{
+  "prompt": "Design a secure serverless document-processing platform with uploads, audit logs, automatic scaling and disaster recovery.",
+  "preferences": {
+    "cloud": "AWS",
+    "region": "us-east-1",
+    "priority": "Balanced"
+  }
+}

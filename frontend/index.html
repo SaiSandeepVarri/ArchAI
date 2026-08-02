@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ArchAI converts natural-language requirements into cloud architecture blueprints.">
+  <title>ArchAI — Cloud Blueprint Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">Arch<span>AI</span></a>
+    <span class="badge" id="modeBadge">Demo mode</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">AI-ASSISTED CLOUD DESIGN</p>
+      <h1>Turn requirements into an AWS architecture blueprint.</h1>
+      <p class="subhead">Describe the workload, scale, security and reliability needs. ArchAI returns a structured starting design.</p>
+    </section>
+
+    <section class="workspace" aria-label="Blueprint generator">
+      <form id="promptForm" class="panel">
+        <label for="prompt">Architecture requirements</label>
+        <textarea id="prompt" maxlength="4000" required>Design a secure, highly available document-processing platform with a web interface, Python APIs, file uploads, audit logging, automatic scaling and disaster recovery.</textarea>
+
+        <div class="row">
+          <label>Region
+            <select id="region">
+              <option>us-east-1</option>
+              <option>us-west-2</option>
+              <option>eu-west-1</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="priority">
+              <option>Balanced</option>
+              <option>Lowest cost</option>
+              <option>Highest availability</option>
+              <option>Strongest security</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="submitButton" type="submit">Generate blueprint</button>
+        <p class="hint">Demo mode generates a deterministic example. Deploy the backend for Amazon Bedrock output.</p>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+
+      <section class="panel output" aria-live="polite">
+        <div id="emptyState">
+          <h2>Your blueprint will appear here</h2>
+          <p>Submit the example prompt to see the project working.</p>
+        </div>
+        <div id="result" hidden></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>Portfolio demonstrator · Do not enter confidential information</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "request_id": "7ae4ce31-example",
+  "mode": "demo-fallback",
+  "model_id": null,
+  "latency_ms": 24,
+  "blueprint": {
+    "title": "Secure Serverless Document Platform",
+    "summary": "An event-driven AWS design for secure uploads and asynchronous processing.",
+    "services": [
+      {
+        "name": "CloudFront + S3",
+        "purpose": "Deliver the frontend.",
+        "configuration": [
+          "Private origin",
+          "HTTPS only"
+        ]
+      },
+      {
+        "name": "API Gateway + Lambda",
+        "purpose": "Provide and process API requests.",
+        "configuration": [
+          "Throttling",
+          "Least privilege"
+        ]
+      },
+      {
+        "name": "Amazon Bedrock",
+        "purpose": "Generate the blueprint.",
+        "configuration": [
+          "Primary and fallback models"
+        ]
+      }
+    ],
+    "data_flow": [
+      "User submits requirements.",
+      "Lambda invokes Bedrock.",
+      "Blueprint is returned."
+    ],
+    "security": [
+      "Least-privilege IAM",
+      "Secrets Manager"
+    ],
+    "reliability": [
+      "Model failover",
+      "CloudWatch alarms"
+    ],
+    "observability": [
+      "Structured logs",
+      "Latency metrics"
+    ],
+    "cost_notes": [
+      "Serverless pricing",
+      "Token limits"
+    ],
+    "assumptions": [
+      "Initial design only"
+    ]
+  }
+}
